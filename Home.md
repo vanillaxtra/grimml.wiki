@@ -9,13 +9,13 @@
 Machine-learning combat checks for **[Grim Anticheat](https://github.com/GrimAnticheat/Grim)**. Every check has its own
 page with a quick reference and a full in-depth explanation.
 
-# 🧠 Checks
+# Checks
 
 **ML checks:** [Kill Aura](Kill-Aura) · [Aim Assist (ML)](Aim-Assist) · [Triggerbot](Triggerbot) · [Silent Aim](Silent-Aim)
 
 **Rule checks:** [Aim Assist (AimGrid)](AimGrid) · [Instant Lunge (LungeRate)](LungeRate) · [Instant Lunge (LungeHold)](LungeHold) · [Swap Macro (SwapOrder)](SwapOrder) · [Shield Breaker (AxeHold)](AxeHold) · [StunRepeat](StunRepeat) · [SlamRepeat](SlamRepeat) · [WebRepeat](WebRepeat)
 
-➡️ [All checks in one table](Checks)
+[All checks in one table](Checks)
 
 ---
 
@@ -23,22 +23,22 @@ page with a quick reference and a full in-depth explanation.
 
 | Page | What |
 |------|------|
-| [⚙️ How Scoring Works](How-Scoring-Works) | From packets to a flagged fight |
-| [🔔 Alerts](Alerts) | Chat line, hover, click, sound |
-| [💬 Discord Webhook](Discord-Webhook) | Grim-style embeds for alerts and punishments |
-| [⚖️ Punishments](Punishments) | Commands at violation counts |
-| [🔄 Updates](Updates) | Model auto-update and plugin update checker |
+| [How Scoring Works](How-Scoring-Works) | From packets to a flagged fight |
+| [Alerts](Alerts) | Chat line, hover, click, sound |
+| [Discord Webhook](Discord-Webhook) | Grim-style embeds for alerts and punishments |
+| [Punishments](Punishments) | Commands at violation counts |
+| [Updates](Updates) | Model auto-update and plugin update checker |
 
 ---
 
-# 🧾 Reference
+# Reference
 
 * [Commands and Permissions](Commands-and-Permissions) (with placeholders)
 * [Configuration](Configuration)
 
 ---
 
-# 🛠️ Setup, Recording and Training
+# Setup, Recording and Training
 
 | Page | What |
 |------|------|
@@ -53,7 +53,7 @@ page with a quick reference and a full in-depth explanation.
 
 ---
 
-## 🚀 Install
+## Install
 
 1. Download the jar from [Releases](https://github.com/vanillaxtra/grimml/releases) and put it in `plugins/`.
 2. Needs **GrimAC**, Paper 1.21+ and Java 21.
