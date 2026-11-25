@@ -49,43 +49,47 @@ combo-repeat:
   of: 10
 ```
 
----
-
-# In-depth explanation
-
-> ✏️ **Write-up space.** Everything above is the quick reference. Fill in the sections below with the full story of
-> this check; delete any heading you do not need. HTML comments (`<!-- -->`) are hidden on the rendered page.
-
 ### How the cheat works
 
-<!-- What the cheat does on the client, which clients ship it, which settings matter (delays, FOV, smoothing...). -->
+A stun web is: hit with the axe to disable the shield, swap to cobwebs, and place a web on the opponent to trap them. Macros do this with fixed delays, so every web is timed the same.
 
 ### What GrimML measures
 
-<!-- The signal: which packets, which features, which numbers. Diagrams / screenshots welcome. -->
+Each stun web is written down as the number of client ticks between its steps (axe swapped in, axe hit, swap to cobwebs, cobweb placed). The check alerts when `count` (8) of the last `of` (10) stun webs have exactly the same timing.
 
 ### Why legit players do not flag
 
-<!-- What separates a strong legit player from the cheat. Recorded legit data, edge cases you tested. -->
+Placing a web means aiming at a block, not just clicking, so the timing varies from web to web by hand. In recorded legit fights, at most 43% of one player's webs had the same timing, well under the 80% needed. There were 0 legit alerts.
 
 ### Known false flags and limits
 
-<!-- Situations that can flag a legit player, cheat settings that slip through, client versions skipped. -->
+- Very few recorded stun webs, legit or cheating. The numbers above come from about 20 legit sessions and 8 cheat sessions across all combo types. UNVERIFIED on a live server.
+- **Needs 1.21.2+ clients** (client ticks).
+- A macro with random delays avoids it.
 
 ### Tuning for your server
 
-<!-- Which config values to change for a stricter / looser server, and what each change costs. -->
+```yaml
+combo-repeat:
+  web: true
+  count: 8   # combos with exactly the same timing ...
+  of: 10     # ... among this many latest stun webs
+```
+
+Raise `count` (for example to 9) if a legit web player ever flags. It shares `lunge-rate.alert-cooldown-ms`. `grimml.bypass.webrepeat` exempts a player.
 
 ### Example alerts
 
-<!-- Paste a real alert line, hover text or webhook embed, plus a GIF if you have one. -->
+The player name and numbers below are illustrative.
 
-<!-- IMAGE: example-<check> -->
+```
+GrimML » Player flagged Stun Web (90%) x1
+Details: 90% of the last 10 stun webs identical to the tick: swap-in 0t, swap away 1t, cobweb place 1t
+```
 
 ### Notes and history
 
-<!-- Changes between versions, ideas, things still UNVERIFIED. -->
+- 1.1.0: first release, on by default.
 
----
 
 [Home](Home) · [All Checks](Checks) · [Configuration](Configuration)
