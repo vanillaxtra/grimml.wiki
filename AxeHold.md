@@ -52,41 +52,51 @@ axe-hold:
 
 ---
 
-# In-depth explanation
-
-> **Write-up space.** Everything above is the quick reference. Fill in the sections below with the full story of
-> this check; delete any heading you do not need. HTML comments (`<!-- -->`) are hidden on the rendered page.
+> **Off by default.** Strong legit players match this pattern in real duels. Read "Known false flags" before turning it on.
 
 ### How the cheat works
 
-<!-- What the cheat does on the client, which clients ship it, which settings matter (delays, FOV, smoothing...). -->
+Auto Shield Breaker watches for an opponent blocking with a shield. It swaps to your axe, hits the shield to disable it, and swaps straight back to your weapon so your next hit lands.
 
 ### What GrimML measures
 
-<!-- The signal: which packets, which features, which numbers. Diagrams / screenshots welcome. -->
+An **axe hold** is a swap to the axe, at least one hit on a player, then the swap away. AxeHold counts, in client ticks, how soon the swap away comes after the hit. It alerts when `count` (6) of the last `of` (10) axe holds swap away exactly one tick after the hit.
 
 ### Why legit players do not flag
 
-<!-- What separates a strong legit player from the cheat. Recorded legit data, edge cases you tested. -->
+Against a shielding bot, a hand swapped away 2 or more ticks after the hit on 92–97% of fast stuns (3 sessions, about 220 axe holds, 0 alerts). Prestige Auto Shield Breaker swapped away 1 tick after on 63–98%, at every setting (6 sessions, 6–17 alerts each).
+
+**But:** in real duels, strong players swapped away one tick after the hit on 86–95% of stuns, the same as the cheat. They were flagged 6–9 times per fight in 3 fights. That's why the check is off by default.
 
 ### Known false flags and limits
 
-<!-- Situations that can flag a legit player, cheat settings that slip through, client versions skipped. -->
+- Flags strong legit players in real duels (see above).
+- Grim's shield breaker swaps back after 2 ticks, like a fast hand, and is not caught.
+- **Needs 1.21.2+ clients** (client ticks).
 
 ### Tuning for your server
 
-<!-- Which config values to change for a stricter / looser server, and what each change costs. -->
+```yaml
+axe-hold:
+  enabled: false
+  count: 6
+  of: 10
+```
+
+If you turn it on, use it for alerts only and leave the `shield-breaker` punishment group off. It shares `lunge-rate.alert-cooldown-ms`. `grimml.bypass.axehold` exempts a player.
 
 ### Example alerts
 
-<!-- Paste a real alert line, hover text or webhook embed, plus a GIF if you have one. -->
+The player name and numbers below are illustrative.
 
-<!-- IMAGE: example-<check> -->
+```
+GrimML » Player flagged Shield Breaker (80%) x1
+Details: axe swapped away one tick after the hit on 80% of the last 10 axe hits
+```
 
 ### Notes and history
 
-<!-- Changes between versions, ideas, things still UNVERIFIED. -->
+- 1.1.0: released off by default after the real-duel results above.
 
----
 
 [Home](Home) · [All Checks](Checks) · [Configuration](Configuration)
