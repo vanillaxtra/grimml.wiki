@@ -1,4 +1,4 @@
-# 🧾 Commands and Permissions
+# Commands and Permissions
 
 ## Commands
 
@@ -42,4 +42,4 @@
 
 ---
 
-[🏠 Home](Home) · [🧠 All Checks](Checks) · [⚙️ Configuration](Configuration)
+[Home](Home) · [All Checks](Checks) · [Configuration](Configuration)
