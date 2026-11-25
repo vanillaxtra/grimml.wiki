@@ -19,7 +19,7 @@ page with a quick reference and a full in-depth explanation.
 
 ---
 
-# 📚 Features
+# Features
 
 | Page | What |
 |------|------|
