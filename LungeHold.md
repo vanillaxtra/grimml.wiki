@@ -49,43 +49,49 @@ lunge-hold:
   of: 10
 ```
 
----
-
-# In-depth explanation
-
-> **Write-up space.** Everything above is the quick reference. Fill in the sections below with the full story of
-> this check; delete any heading you do not need. HTML comments (`<!-- -->`) are hidden on the rendered page.
-
 ### How the cheat works
 
-<!-- What the cheat does on the client, which clients ship it, which settings matter (delays, FOV, smoothing...). -->
+See [Instant Lunge (LungeRate)](LungeRate). The macro swaps to the spear, jabs and swaps back, usually faster than a hand can.
 
 ### What GrimML measures
 
-<!-- The signal: which packets, which features, which numbers. Diagrams / screenshots welcome. -->
+How long the spear is held in each swap-lunge, counted in **client ticks**. Each tick the client sends a tick-end packet, so GrimML knows which tick every swap and jab happened in. A swap-lunge where the spear is held for exactly one client tick (swap in and jab on one tick, swap out on the next) is a "one-tick hold". The check alerts when `count` (5) of the last `of` (10) swap-lunges are one-tick holds.
+
+This also catches a lunge macro that is chained slowly enough to pass LungeRate. Spacing the lunges apart doesn't change how long each one holds the spear.
 
 ### Why legit players do not flag
 
-<!-- What separates a strong legit player from the cheat. Recorded legit data, edge cases you tested. -->
+A hand rarely swaps in, jabs and swaps out within 50 ms: 2 of 182 swap-lunges in a recorded legit spear-mace fight. Instant Lunge did it on 34–100% of swap-lunges at 0–90 ms delay, however slowly the lunges were chained.
 
 ### Known false flags and limits
 
-<!-- Situations that can flag a legit player, cheat settings that slip through, client versions skipped. -->
+- **Needs 1.21.2+ clients.** Older clients don't send client ticks, so this check doesn't run for them.
+- A macro with a delay longer than one tick between jab and swap back avoids it. Most "random delay" settings still land on one tick often enough.
+- No legit alerts in testing.
 
 ### Tuning for your server
 
-<!-- Which config values to change for a stricter / looser server, and what each change costs. -->
+```yaml
+lunge-hold:
+  enabled: true
+  count: 5   # one-tick holds ...
+  of: 10     # ... among this many latest swap-lunges
+```
+
+It shares `lunge-rate.alert-cooldown-ms` and the "Instant Lunge" punishment group. `grimml.bypass.lungehold` exempts a player.
 
 ### Example alerts
 
-<!-- Paste a real alert line, hover text or webhook embed, plus a GIF if you have one. -->
+The player name and numbers below are illustrative.
 
-<!-- IMAGE: example-<check> -->
+```
+GrimML » Player flagged Instant Lunge (70%) x1
+Details: spear held one tick on 70% of the last 10 swap-lunges
+```
 
 ### Notes and history
 
-<!-- Changes between versions, ideas, things still UNVERIFIED. -->
+- 1.1.0: first release.
 
----
 
 [Home](Home) · [All Checks](Checks) · [Configuration](Configuration)
