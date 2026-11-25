@@ -49,41 +49,49 @@ combo-repeat:
 
 ---
 
-# In-depth explanation
-
-> **Write-up space.** Everything above is the quick reference. Fill in the sections below with the full story of
-> this check; delete any heading you do not need. HTML comments (`<!-- -->`) are hidden on the rendered page.
+> **Off by default** (`combo-repeat.slam: false`). Not calibrated yet.
 
 ### How the cheat works
 
-<!-- What the cheat does on the client, which clients ship it, which settings matter (delays, FOV, smoothing...). -->
+A stun slam is: hit with the axe to disable the shield, swap to the mace, and land a mace hit (usually a falling smash). Auto Stun Slam and slam macros do this with fixed delays, so every slam is timed the same.
 
 ### What GrimML measures
 
-<!-- The signal: which packets, which features, which numbers. Diagrams / screenshots welcome. -->
+Each stun slam is written down as the number of client ticks between its steps (axe swapped in, axe hit, swap to the mace, mace hit). The check alerts when `count` (8) of the last `of` (10) stun slams have exactly the same timing.
 
 ### Why legit players do not flag
 
-<!-- What separates a strong legit player from the cheat. Recorded legit data, edge cases you tested. -->
+Untested. Stun slams are chained at the same fastest-possible tick timing as stuns, and [StunRepeat](StunRepeat) showed strong players hit that floor every time. There are no usable recordings of stun slams yet, legit or cheating, so the check has not been calibrated.
 
 ### Known false flags and limits
 
-<!-- Situations that can flag a legit player, cheat settings that slip through, client versions skipped. -->
+- Not calibrated. Expect the same problem as StunRepeat with strong players.
+- **Needs 1.21.2+ clients** (client ticks).
+- A macro with random delays avoids it.
 
 ### Tuning for your server
 
-<!-- Which config values to change for a stricter / looser server, and what each change costs. -->
+```yaml
+combo-repeat:
+  slam: false
+  count: 8
+  of: 10
+```
+
+Keep it off unless you are testing it. If you turn it on, use it for alerts only. `grimml.bypass.slamrepeat` exempts a player.
 
 ### Example alerts
 
-<!-- Paste a real alert line, hover text or webhook embed, plus a GIF if you have one. -->
+The player name and numbers below are illustrative.
 
-<!-- IMAGE: example-<check> -->
+```
+GrimML » Player flagged Stun Slam (80%) x1
+Details: 80% of the last 10 stun slams identical to the tick: swap-in 0t, swap away 1t, mace hit 3t
+```
 
 ### Notes and history
 
-<!-- Changes between versions, ideas, things still UNVERIFIED. -->
+- 1.1.0: released off by default and not calibrated. Recordings of stun slams (legit and Auto Stun Slam) are needed.
 
----
 
 [Home](Home) · [All Checks](Checks) · [Configuration](Configuration)
