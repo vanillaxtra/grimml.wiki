@@ -1,4 +1,4 @@
-# 🪓 Shield Breaker (AxeHold)
+# Shield Breaker (AxeHold)
 
 ![type](https://img.shields.io/badge/type-rule%20check-00bcd4.svg) ![default](https://img.shields.io/badge/default-off-lightgrey.svg) ![clients](https://img.shields.io/badge/clients-1.21.2%2B-orange.svg)
 
@@ -8,7 +8,7 @@
 
 ---
 
-# 📋 At a Glance
+# At a Glance
 
 | | |
 |---|---|
@@ -21,7 +21,7 @@
 
 ---
 
-# 🔍 What It Detects
+# What It Detects
 
 * Targets Auto Shield Breaker (swap to axe, hit, swap away the next client tick).
 * Grim's shield breaker swaps back after 2 ticks, like a fast hand, and is not caught.
@@ -29,7 +29,7 @@
 
 ---
 
-# 📊 Tested Against
+# Tested Against
 
 | Measure | Value |
 |---------|-------|
@@ -41,7 +41,7 @@
 
 ---
 
-# ⚙️ Configuration
+# Configuration
 
 ```yaml
 axe-hold:
@@ -52,41 +52,41 @@ axe-hold:
 
 ---
 
-# 📖 In-depth explanation
+# In-depth explanation
 
-> ✏️ **Write-up space.** Everything above is the quick reference. Fill in the sections below with the full story of
+> **Write-up space.** Everything above is the quick reference. Fill in the sections below with the full story of
 > this check; delete any heading you do not need. HTML comments (`<!-- -->`) are hidden on the rendered page.
 
-### 🎯 How the cheat works
+### How the cheat works
 
 <!-- What the cheat does on the client, which clients ship it, which settings matter (delays, FOV, smoothing...). -->
 
-### 🔬 What GrimML measures
+### What GrimML measures
 
 <!-- The signal: which packets, which features, which numbers. Diagrams / screenshots welcome. -->
 
-### ✅ Why legit players do not flag
+### Why legit players do not flag
 
 <!-- What separates a strong legit player from the cheat. Recorded legit data, edge cases you tested. -->
 
-### ⚠️ Known false flags and limits
+### Known false flags and limits
 
 <!-- Situations that can flag a legit player, cheat settings that slip through, client versions skipped. -->
 
-### 🛠️ Tuning for your server
+### Tuning for your server
 
 <!-- Which config values to change for a stricter / looser server, and what each change costs. -->
 
-### 🖼️ Example alerts
+### Example alerts
 
 <!-- Paste a real alert line, hover text or webhook embed, plus a GIF if you have one. -->
 
 <!-- IMAGE: example-<check> -->
 
-### 📝 Notes and history
+### Notes and history
 
 <!-- Changes between versions, ideas, things still UNVERIFIED. -->
 
 ---
 
-[🏠 Home](Home) · [🧠 All Checks](Checks) · [⚙️ Configuration](Configuration)
+[Home](Home) · [All Checks](Checks) · [Configuration](Configuration)
