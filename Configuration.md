@@ -1,4 +1,4 @@
-# ⚙️ Configuration
+# Configuration
 
 Main config: `plugins/GrimML/config.yml`. `/grimml reload` applies changes.
 
@@ -21,4 +21,4 @@ Colours: `&` codes, `&#rrggbb` hex, or MiniMessage tags.
 
 ---
 
-[🏠 Home](Home) · [🧠 All Checks](Checks) · [⚙️ Configuration](Configuration)
+[Home](Home) · [All Checks](Checks) · [Configuration](Configuration)
