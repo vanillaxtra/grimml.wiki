@@ -1,17 +1,42 @@
-**[[Home]]**
+**[🏠 Home](Home)**
 
-**Setup**
-- [[Installation]]
+**🛠️ Setup**
+* [Installation](Installation)
 
-**Plugins**
-- [[Recorder]]
-- [[Detector]]
+**🧠 ML checks**
+* [Kill Aura](Kill-Aura)
+* [Aim Assist (ML)](Aim-Assist)
+* [Triggerbot](Triggerbot)
+* [Silent Aim](Silent-Aim)
 
-**Data**
-- [[Labeling]]
-- [[Training]]
-- [[Recording Format]]
+**📏 Rule checks**
+* [Aim Assist (AimGrid)](AimGrid)
+* [Instant Lunge (LungeRate)](LungeRate)
+* [Instant Lunge (LungeHold)](LungeHold)
+* [Swap Macro (SwapOrder)](SwapOrder)
+* [Shield Breaker (AxeHold)](AxeHold)
+* [StunRepeat](StunRepeat)
+* [SlamRepeat](SlamRepeat)
+* [WebRepeat](WebRepeat)
 
-**Other**
-- [[Privacy]]
-- [[FAQ]]
+**📚 Features**
+* [How Scoring Works](How-Scoring-Works)
+* [Alerts](Alerts)
+* [Discord Webhook](Discord-Webhook)
+* [Punishments](Punishments)
+* [Updates](Updates)
+
+**🧾 Reference**
+* [Commands and Permissions](Commands-and-Permissions)
+* [Configuration](Configuration)
+
+**🎥 Recording and Training**
+* [Recorder](Recorder)
+* [Detector](Detector)
+* [Labeling](Labeling)
+* [Training](Training)
+* [Recording Format](Recording-Format)
+
+**ℹ️ Other**
+* [Privacy](Privacy)
+* [FAQ](FAQ)

@@ -1,31 +1,63 @@
-# grimml wiki
+# GrimML Wiki
 
-grimml records anonymized PvP combat data next to [Grim Anticheat](https://github.com/GrimAnticheat/Grim) and uses it to train machine-learning models for combat cheats (Kill Aura, Silent Aim, Aim Assist, Triggerbot).
+[![Version](https://img.shields.io/badge/version-1.1.0-blue.svg)](https://github.com/vanillaxtra/grimml/releases)
+[![Platform](https://img.shields.io/badge/Paper-1.21%2B-purple.svg)](https://papermc.io/)
+[![Java](https://img.shields.io/badge/Java-21%2B-orange.svg)](https://adoptium.net/)
+[![Requires Grim](https://img.shields.io/badge/requires-GrimAC-00bcd4.svg)](https://github.com/GrimAnticheat/Grim)
+[![Status](https://img.shields.io/badge/status-beta-yellow.svg)](https://github.com/vanillaxtra/grimml#beta-read-this)
 
-The repo has three parts:
+Machine-learning combat checks for **[Grim Anticheat](https://github.com/GrimAnticheat/Grim)**. Every check has its own
+page with a quick reference and a full in-depth explanation.
 
-| Part | What it does | Page |
-|---|---|---|
-| **Recorder** | Paper plugin that writes combat windows to `.gmlml` files and lets staff label them | [[Recorder]] |
-| **Detector** | Paper plugin that scores live fights with the trained models and alerts through Grim | [[Detector]] |
-| **Training** | Python pipeline: decode, label, train, publish models | [[Training]] |
+# 🧠 Checks
 
-> **Experimental.** The current models were trained on very little data. Use alerts to review players, never to ban automatically.
+**ML checks:** [Kill Aura](Kill-Aura) · [Aim Assist (ML)](Aim-Assist) · [Triggerbot](Triggerbot) · [Silent Aim](Silent-Aim)
 
-## Start here
+**Rule checks:** [Aim Assist (AimGrid)](AimGrid) · [Instant Lunge (LungeRate)](LungeRate) · [Instant Lunge (LungeHold)](LungeHold) · [Swap Macro (SwapOrder)](SwapOrder) · [Shield Breaker (AxeHold)](AxeHold) · [StunRepeat](StunRepeat) · [SlamRepeat](SlamRepeat) · [WebRepeat](WebRepeat)
 
-1. [[Installation]]: build the jars and put them on a server
-2. [[Recorder]]: commands, config and permissions
-3. [[Labeling]]: how to record legit and cheat sessions with `/grimml mark`
-4. [[Training]]: turn recordings into models
-5. [[Detector]]: run the models live
-6. [[Recording Format]]: what is inside a `.gmlml` file
-7. [[Privacy]]: what is stored and what never is
-8. [[FAQ]]
+➡️ [All checks in one table](Checks)
 
-## Links
+---
 
-- [README](https://github.com/vanillaxtra/grimml#readme)
-- [Contributing](https://github.com/vanillaxtra/grimml/blob/main/CONTRIBUTING.md)
-- [Security policy](https://github.com/vanillaxtra/grimml/blob/main/SECURITY.md)
-- [Accessibility](https://github.com/vanillaxtra/grimml/blob/main/ACCESSIBILITY.md)
+# 📚 Features
+
+| Page | What |
+|------|------|
+| [⚙️ How Scoring Works](How-Scoring-Works) | From packets to a flagged fight |
+| [🔔 Alerts](Alerts) | Chat line, hover, click, sound |
+| [💬 Discord Webhook](Discord-Webhook) | Grim-style embeds for alerts and punishments |
+| [⚖️ Punishments](Punishments) | Commands at violation counts |
+| [🔄 Updates](Updates) | Model auto-update and plugin update checker |
+
+---
+
+# 🧾 Reference
+
+* [Commands and Permissions](Commands-and-Permissions) (with placeholders)
+* [Configuration](Configuration)
+
+---
+
+# 🛠️ Setup, Recording and Training
+
+| Page | What |
+|------|------|
+| [Installation](Installation) | Build the jars and put them on a server |
+| [Recorder](Recorder) | Recorder plugin: commands, config and permissions |
+| [Detector](Detector) | Detector plugin: run the models live |
+| [Labeling](Labeling) | Record legit and cheat sessions with `/grimml mark` |
+| [Training](Training) | Turn recordings into models |
+| [Recording Format](Recording-Format) | What is inside a `.gmlml` file |
+| [Privacy](Privacy) | What is stored and what never is |
+| [FAQ](FAQ) | Common questions |
+
+---
+
+## 🚀 Install
+
+1. Download the jar from [Releases](https://github.com/vanillaxtra/grimml/releases) and put it in `plugins/`.
+2. Needs **GrimAC**, Paper 1.21+ and Java 21.
+3. Start the server. `plugins/GrimML/config.yml` is created; the defaults are fine.
+
+> **Beta.** The models are trained on a small number of players, so they can flag legit players. Keep punishments for
+> the ML checks off (or high) until the alerts look right on your server.
