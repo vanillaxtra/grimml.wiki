@@ -29,14 +29,6 @@ This builds both plugins and runs the self-checks:
 
 Use `mvn clean package -DskipTests` to skip the self-checks.
 
-## Recorder
-
-1. Copy the recorder jar and PacketEvents into `plugins/`.
-2. Start the server once. It creates `plugins/grimml/config.yml`, `taxonomy.yml` and `grim-weights.yml`.
-3. **Change `anonymize-salt`** in `config.yml` to a long random value. Keep it secret.
-4. Run `/grimml reload` or restart.
-
-Recordings go to `plugins/grimml/recordings/`.
 
 ## Detector
 
@@ -45,4 +37,4 @@ Recordings go to `plugins/grimml/recordings/`.
 
 The detector does not need the recorder. Run the recorder only on servers where you collect data.
 
-Next: [[Recorder]] or [[Detector]].
+Next: [[Detector]].
